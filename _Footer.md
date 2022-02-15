@@ -1,0 +1,1 @@
+![Nuget](https://img.shields.io/nuget/v/Stravaig.Configuration.SqlServer?color=004880&label=nuget%20stable&logo=nuget) [View on NuGet](https://www.nuget.org/packages/Stravaig.Configuration.SqlServer)
