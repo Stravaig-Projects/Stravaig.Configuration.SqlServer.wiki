@@ -26,3 +26,29 @@ If you are setting up the SQL Configuration provider with information from exist
 - **CommandTimeout**: The timeout (in seconds) for the command to run to get the information from the database.
 
 Only one of "ConnectionString" or "ConnectionStringName" should appear. If both exist then the directly supplied connection string will take precedence over the named connection string.
+
+## The configuration builder
+
+```csharp
+Host.CreateDefaultBuilder(args)
+    .ConfigureAppConfiguration(builder =>
+    {
+        builder.AddSqlServer(opts =>
+        {
+            // Will pull connection string, schema and table names from the 
+            // configuration system up to this point from the default section.
+            opts.FromExistingConfiguration();
+        });
+    })
+```
+
+If you want the information to come from a different section, then you can configure it like this:
+
+```csharp
+builder.AddSqlServer(opts =>
+{
+    // Will pull connection string, schema and table names from the 
+    // configuration system at the specified config section.
+    opts.FromExistingConfiguration("MyApp:SqlConfiguration");
+});
+```
